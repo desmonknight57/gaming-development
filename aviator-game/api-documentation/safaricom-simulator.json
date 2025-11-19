@@ -1,0 +1,11 @@
+{"Password":"MTc0Mzc5YmZiMjc5ZjlhYTliZGJjZjE1OGU5N2RkNzFhNDY3Y2QyZTBjODkzMDU5YjEwZjc4ZTZiNzJhZGExZWQyYzkxOTIwMjUxMTE5MTMxNzQ0",
+"BusinessShortCode":"174379",
+"Timestamp":"20251119131744",
+"Amount":"1",
+"PartyA":"254708374149",
+"PartyB":"174379",
+"TransactionType":"CustomerPayBillOnline",
+"PhoneNumber":"254708374149",
+"TransactionDesc":"Test",
+"AccountReference":"Test",
+"CallBackURL":"https://mydomain.com/mpesa-express-simulate/"}

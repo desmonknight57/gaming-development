@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Game - Betika Style</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="balance-section">
+                <div class="balance">Balance: <span id="balance">0.00 KES</span></div>
+                <button class="deposit-btn" id="depositBtn">DEPOSIT</button>
+            </div>
+        </header>
+
+        <!-- Game Display Section -->
+        <div class="game-container">
+            <div class="multiplier-display">
+                <div class="current-multiplier">1.00x</div>
+                <div class="multiplier-history">
+                    <span class="history-item">2.15x</span>
+                    <span class="history-item">1.45x</span>
+                    <span class="history-item">3.78x</span>
+                    <span class="history-item">1.12x</span>
+                </div>
+            </div>
+            
+            <div class="game-area">
+                <div class="flight-path"></div>
+                <div class="plane" id="plane">
+                    <!-- SVG Plane similar to your image -->
+                    <svg class="plane-svg" width="60" height="40" viewBox="0 0 60 40">
+                        <!-- Plane Body -->
+                        <path d="M10 20 L50 20 L45 15 L50 10 L45 5 L40 10 L10 15 Z" fill="#e53e3e" stroke="#c53030" stroke-width="1"/>
+                        <!-- Tail -->
+                        <path d="M5 18 L10 20 L10 22 L5 20 Z" fill="#c53030"/>
+                        <!-- Windows -->
+                        <circle cx="20" cy="20" r="2" fill="#ffffff"/>
+                        <circle cx="30" cy="20" r="2" fill="#ffffff"/>
+                        <circle cx="40" cy="20" r="2" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <div class="crash-point" id="crashPoint">CRASH</div>
+            </div>
+
+            <!-- Betting Section -->
+            <div class="betting-section">
+                <div class="bet-inputs">
+                    <input type="number" id="betAmount" placeholder="Bet Amount" max="50000" min="1">
+                    <input type="number" id="cashoutMultiplier" placeholder="Auto Cashout" step="0.1">
+                    <button class="place-bet" id="placeBet">BET</button>
+                </div>
+                <div class="quick-bets">
+                    <button class="quick-bet" data-amount="10">10</button>
+                    <button class="quick-bet" data-amount="50">50</button>
+                    <button class="quick-bet" data-amount="100">100</button>
+                    <button class="quick-bet" data-amount="500">500</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="paymentModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Deposit Funds</h3>
+                <input type="number" id="depositAmount" placeholder="Amount (KES)" max="50000">
+                <input type="tel" id="phoneNumber" placeholder="2547XXXXXXXX">
+                <button id="confirmDeposit">PROCEED TO M-PESA</button>
+                <div id="paymentStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>
